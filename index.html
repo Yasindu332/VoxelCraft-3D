@@ -2362,7 +2362,8 @@ window.onload = function () {
 
     let dayCount = 1;
     let timeOfDay = 0.22;
-    const DAY_LENGTH_SEC = 180;
+    const DAY_DURATION_SEC = 1200;  // 20 minutes daytime
+    const NIGHT_DURATION_SEC = 300; // 5 minutes nighttime
 
     const challenges = [
         { id: 'diamonds', title: 'Royal Miner', desc: 'Collect 3 Diamonds from the Mine or Chests', target: 3, progress: 0, done: false, reward: { id: ITEM.DIAMOND_SWORD, count: 1 }, kingOnly: false },
@@ -3744,7 +3745,8 @@ window.onload = function () {
     const tmpColor = new THREE.Color();
 
     function updateDayNight(dt) {
-        timeOfDay += dt / DAY_LENGTH_SEC;
+        const phaseRate = (timeOfDay < 0.5) ? (2 * DAY_DURATION_SEC) : (2 * NIGHT_DURATION_SEC);
+        timeOfDay += dt / phaseRate;
         if (timeOfDay >= 1.0) {
             timeOfDay -= 1.0;
             dayCount++;

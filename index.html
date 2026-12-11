@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -140,6 +139,49 @@
         </div>
     </div>
 
+    <!-- Circular Minimap Radar (Bottom-Right, Clickable to Expand) -->
+    <div id="minimap-wrap" title="Click to open full World Map (M)" class="fixed bottom-3 right-3 z-20 pointer-events-auto cursor-pointer flex flex-col items-center gap-1 group">
+        <div class="relative rounded-full border-4 border-amber-300/80 group-hover:border-amber-200 group-hover:scale-105 transition shadow-2xl overflow-hidden bg-slate-900/90" style="width:148px;height:148px;">
+            <canvas id="minimap-canvas" width="148" height="148" class="block"></canvas>
+            <span class="absolute top-0.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-amber-200 drop-shadow">N</span>
+            <span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 text-[9px] font-bold text-white/70 drop-shadow">S</span>
+            <span class="absolute left-1 top-1/2 -translate-y-1/2 text-[9px] font-bold text-white/70 drop-shadow">W</span>
+            <span class="absolute right-1 top-1/2 -translate-y-1/2 text-[9px] font-bold text-white/70 drop-shadow">E</span>
+        </div>
+        <div id="minimap-nearest" class="bg-black/75 text-amber-200 px-2 py-0.5 rounded text-[10px] font-semibold border border-white/15 max-w-[170px] truncate">
+            Compass Ready
+        </div>
+        <div class="bg-amber-500/90 text-slate-950 px-2 py-0.5 rounded-full text-[9px] font-bold shadow">
+            🗺️ Click Map (M)
+        </div>
+    </div>
+
+    <!-- Big Full-World Map Modal -->
+    <div id="big-map-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="bg-slate-900 border-2 border-amber-400/70 rounded-2xl shadow-2xl p-4 max-w-[95vw] max-h-[95vh] flex flex-col items-center gap-2.5">
+            <div class="w-full flex items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-amber-300">🗺️ Kingdom &amp; Caves World Map</h2>
+                    <div id="big-map-coords" class="text-xs text-slate-300">Position: X 0, Y 0, Z 0</div>
+                </div>
+                <button id="btn-close-big-map" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow">✕ Close (M / Esc)</button>
+            </div>
+            <div class="relative rounded-xl overflow-hidden border-2 border-amber-300/40 bg-slate-950">
+                <canvas id="big-map-canvas" width="576" height="576" class="block max-w-[82vw] max-h-[72vh] w-auto h-auto"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-200">
+                <span>🟢 Grass</span>
+                <span>🔵 Water</span>
+                <span>🟠 Lava</span>
+                <span>⚫ Cave Entrance</span>
+                <span>🟡 Beggars</span>
+                <span>⚪ Villagers/Animals</span>
+                <span>🔴 Bosses</span>
+                <span class="text-cyan-300 font-bold">➤ You</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Center Crosshair -->
     <div id="crosshair"></div>
 
@@ -177,30 +219,7 @@
             <span id="menu-arrow">▼</span> <span>Menu</span>
         </button>
         <div id="top-menu-boxes" class="hidden flex flex-wrap gap-1.5 justify-end bg-black/55 p-2 rounded-xl border border-white/20 backdrop-blur-sm shadow-xl">
-        <button id="btn-tp-house" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to Your Cozy Villager House">
-            🏠 My House
-        </button>
-        <button id="btn-tp-castle" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to Royal Castle &amp; Palace">
-            🏰 Palace
-        </button>
-        <button id="btn-tp-cages" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to 10 Boss Cages behind Palace">
-            🔒 10 Cages
-        </button>
-        <button id="btn-tp-village" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to Oakwood Village">
-            🏘️ Village
-        </button>
-        <button id="btn-tp-village2" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to Lakeside Village">
-            🌊 Lakeside
-        </button>
-        <button id="btn-tp-luxury" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to Luxury Emerald Village">
-            ✨ Luxury
-        </button>
-        <button id="btn-tp-lava" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to Molten Lava Pool">
-            🌋 Lava
-        </button>
-        <button id="btn-tp-mine" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Teleport to Diamond Cave">
-            💎 Mine
-        </button>
+
         <button id="btn-open-jobs" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Kingdom Jobs &amp; Pay [J]">
             💼 Jobs
         </button>
@@ -222,7 +241,7 @@
         <button id="btn-flip" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Funny Super Flip Jump [G]">
             🤸 Flip
         </button>
-        <button id="btn-fly" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Toggle Creative Flight [V]">
+        <button id="btn-fly" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Toggle Creative Flight [Ctrl + F]">
             🪽 Fly: OFF
         </button>
         <button id="btn-weather" class="mc-btn px-2.5 py-1.5 rounded text-xs font-bold shadow-lg" title="Toggle Rain / Clear Sky [T]">
@@ -426,7 +445,7 @@
                 <div><strong>Mouse Move / Drag:</strong> Look Around</div>
                 <div><strong>Left Click:</strong> Mine Block / Hunt Animal</div>
                 <div><strong>Right Click / E:</strong> Talk to King/Queen/Villager, Sleep in Bed, Open Chest, Eat Food, or Place Block</div>
-                <div><strong>C:</strong> Craft &nbsp;|&nbsp; <strong>Q:</strong> Challenges &nbsp;|&nbsp; <strong>R:</strong> 50 Rules &nbsp;|&nbsp; <strong>1–9:</strong> Hotbar</div>
+                <div><strong>Q:</strong> Give Held Item to Beggar/NPC &nbsp;|&nbsp; <strong>Ctrl+F:</strong> Fly &nbsp;|&nbsp; <strong>C:</strong> Craft &nbsp;|&nbsp; <strong>R:</strong> 50 Rules</div>
             </div>
             <button id="btn-play" class="mc-btn py-3.5 px-6 rounded-lg pixel-font text-xs sm:text-sm shadow-xl">
                 ▶ ENTER KINGDOM
@@ -531,7 +550,8 @@ const BLOCK = {
     WHEAT: 24,
     SNOW: 25,
     LAVA: 26,
-    OBSIDIAN: 27
+    OBSIDIAN: 27,
+    CRYSTAL: 28
 };
 
 const ITEM = {
@@ -585,6 +605,7 @@ const ITEM_META = {
     [BLOCK.SNOW]:           { name: 'Snow Block',       isBlock: true,  hardness: 0.4, minTier: 0, icon: '❄️', tex: [29, 29, 29] },
     [BLOCK.LAVA]:           { name: 'Molten Lava',      isBlock: true,  hardness: 999, minTier: 99,icon: '🌋', tex: [30, 30, 30] },
     [BLOCK.OBSIDIAN]:       { name: 'Obsidian',         isBlock: true,  hardness: 5.0, minTier: 4, icon: '🟣', tex: [31, 31, 31] },
+    [BLOCK.CRYSTAL]:        { name: 'Glowing Crystal',  isBlock: true,  hardness: 1.8, minTier: 2, icon: '🔮', tex: [15, 15, 15] },
 
     // Tools, Weapons & Materials
     [ITEM.WOOD_PICKAXE]:    { name: 'Wooden Pickaxe',   isBlock: false, tier: 1, speed: 2.2, icon: '⛏️' },
@@ -770,9 +791,9 @@ function createProceduralAtlas() {
 // ============================================================================
 // 4. BIG VOXEL WORLD DATA (128 x 40 x 128)
 // ============================================================================
-const WORLD_X = 160;
-const WORLD_Y = 44;
-const WORLD_Z = 160;
+const WORLD_X = 192;
+const WORLD_Y = 48;
+const WORLD_Z = 192;
 const SEA_LEVEL = 12;
 const MESHLET_SIZE = 8;
 
@@ -784,6 +805,7 @@ class VoxelWorld {
         this.data = new Uint8Array(sizeX * sizeY * sizeZ);
         this.chests = new Map();
         this.torches = new Set();
+        this.fluidQueue = [];
     }
     inBounds(x, y, z) {
         return x >= 0 && x < this.sizeX && y >= 0 && y < this.sizeY && z >= 0 && z < this.sizeZ;
@@ -918,7 +940,7 @@ class MeshletDrawingPipeline {
 
                     const meta = ITEM_META[blockId];
                     const isWater = (blockId === BLOCK.WATER);
-                    const isGlow = (blockId === BLOCK.TORCH_BLOCK || blockId === BLOCK.LAVA);
+                    const isGlow = (blockId === BLOCK.TORCH_BLOCK || blockId === BLOCK.LAVA || blockId === BLOCK.CRYSTAL);
                     const isTranslucent = (blockId === BLOCK.GLASS || blockId === BLOCK.LEAVES || isWater);
 
                     for (let f = 0; f < 6; f++) {
@@ -1074,6 +1096,12 @@ const LUXURY_VILLAGE = { x: 126, z: 118 };
 const LAVA_POOL_POS = { x: 126, z: 20 };
 const ARENA_CENTER = { x: 138, z: 54 };
 const DIAMOND_MINE_POS = { x: 22, y: 6, z: 22 };
+const CRYSTAL_CAVE_POS = { x: 158, y: 7, z: 145 };
+const HIDDEN_CAVE_POS  = { x: 74, y: 7, z: 138 };
+const ECHO_CAVE_POS    = { x: 48, y: 7, z: 95 };
+const EMERALD_GROTTO_POS = { x: 108, y: 7, z: 160 };
+const MOSSY_HOLLOW_POS = { x: 152, y: 7, z: 86 };
+const RAVINE_CAVE_POS  = { x: 42, y: 6, z: 156 };
 
 function getSurfaceY(world, x, z) {
     for (let y = world.sizeY - 1; y >= 0; y--) {
@@ -1158,6 +1186,7 @@ function generateWorld(world) {
     }
 
     carveDiamondMine(world);
+    carveNaturalCaves(world);
     buildVillage(world, VILLAGE_1, 'Oakwood');
     buildVillage(world, VILLAGE_2, 'Lakeside');
     buildMyHouse(world, MY_HOUSE);
@@ -1165,6 +1194,7 @@ function generateWorld(world) {
     buildLuxuryVillage(world, LUXURY_VILLAGE);
     buildLavaPool(world, LAVA_POOL_POS);
     buildBossCagesAndArena(world);
+    carveCrystalAndHiddenCaves(world);
 
     const treeSpots = [
         [10, 12], [15, 62], [12, 38], [35, 10], [22, 66], [48, 68],
@@ -1192,6 +1222,89 @@ function buildTree(world, x, y, z) {
     }
 }
 
+function buildCaveEntranceTunnel(world, cx, cy, cz, stairBlock, frameBlock, oreBlock, dirZ = 1) {
+    let sy = cy, sz = cz + 5 * dirZ;
+    let steps = 0;
+    while (steps < 45 && sz > 3 && sz < world.sizeZ - 4) {
+        const surfY = getSurfaceY(world, cx, sz);
+        for (let dx = -1; dx <= 1; dx++) {
+            world.setBlock(cx + dx, sy, sz, stairBlock);
+            for (let dy = 1; dy <= 4; dy++) {
+                world.setBlock(cx + dx, sy + dy, sz, BLOCK.AIR);
+            }
+        }
+        if (steps % 3 === 0) world.setBlock(cx - 2, sy + 2, sz, BLOCK.TORCH_BLOCK);
+        if (sy >= surfY) {
+            // Clear a visible open cave mouth & build a lit stone archway on the surface!
+            for (let dx = -2; dx <= 2; dx++) {
+                for (let dy = 1; dy <= 4; dy++) {
+                    world.setBlock(cx + dx, sy + dy, sz, BLOCK.AIR);
+                    world.setBlock(cx + dx, sy + dy, sz + dirZ, BLOCK.AIR);
+                    world.setBlock(cx + dx, sy + dy, sz + dirZ * 2, BLOCK.AIR);
+                }
+                world.setBlock(cx + dx, sy, sz + dirZ, stairBlock);
+            }
+            for (let dy = 1; dy <= 4; dy++) {
+                world.setBlock(cx - 2, sy + dy, sz, frameBlock);
+                world.setBlock(cx + 2, sy + dy, sz, frameBlock);
+            }
+            for (let dx = -2; dx <= 2; dx++) {
+                world.setBlock(cx + dx, sy + 4, sz, dx === 0 ? oreBlock : frameBlock);
+            }
+            world.setBlock(cx - 2, sy + 3, sz + dirZ, BLOCK.TORCH_BLOCK);
+            world.setBlock(cx + 2, sy + 3, sz + dirZ, BLOCK.TORCH_BLOCK);
+            break;
+        }
+        sy++;
+        sz += dirZ;
+        steps++;
+    }
+}
+
+function carveCrystalAndHiddenCaves(world) {
+    // 1. Crystal Cave (Glowing Crystals, Obsidian, Gold & Lava spring + full surface entrance)
+    const { x: cx, y: cy, z: cz } = CRYSTAL_CAVE_POS;
+    for (let x = cx - 7; x <= cx + 7; x++) {
+        for (let y = cy - 1; y <= cy + 6; y++) {
+            for (let z = cz - 7; z <= cz + 7; z++) {
+                if (Math.hypot(x - cx, (y - cy) * 1.4, z - cz) <= 6.8) {
+                    world.setBlock(x, y, z, BLOCK.AIR);
+                }
+            }
+        }
+    }
+    for (let i = 0; i < 14; i++) {
+        const ax = cx + Math.round(Math.cos(i * 0.9) * 5);
+        const az = cz + Math.round(Math.sin(i * 0.9) * 5);
+        world.setBlock(ax, cy, az, BLOCK.CRYSTAL);
+        world.setBlock(ax, cy + 1, az, BLOCK.CRYSTAL);
+        if (i % 3 === 0) world.setBlock(ax, cy + 4, az, BLOCK.CRYSTAL);
+    }
+    world.setBlock(cx, cy - 1, cz, BLOCK.LAVA);
+    world.setBlock(cx + 1, cy - 1, cz, BLOCK.LAVA);
+    world.setBlock(cx - 2, cy + 2, cz - 2, BLOCK.TORCH_BLOCK);
+    world.setBlock(cx + 2, cy + 2, cz + 2, BLOCK.TORCH_BLOCK);
+    buildCaveEntranceTunnel(world, cx, cy, cz, BLOCK.OBSIDIAN, BLOCK.STONE_BRICKS, BLOCK.CRYSTAL, -1);
+
+    // 2. Hidden Cave (Winding underground cavern with Diamonds, Coal, Water pool & Cave Beggar + surface entrance)
+    const { x: hx, y: hy, z: hz } = HIDDEN_CAVE_POS;
+    for (let x = hx - 8; x <= hx + 8; x++) {
+        for (let y = hy - 1; y <= hy + 5; y++) {
+            for (let z = hz - 6; z <= hz + 6; z++) {
+                if (Math.hypot((x - hx) * 0.85, (y - hy) * 1.3, z - hz) <= 6.2) {
+                    world.setBlock(x, y, z, BLOCK.AIR);
+                }
+            }
+        }
+    }
+    world.setBlock(hx - 4, hy + 1, hz - 3, BLOCK.DIAMOND_ORE);
+    world.setBlock(hx - 4, hy + 2, hz - 3, BLOCK.DIAMOND_ORE);
+    world.setBlock(hx + 4, hy + 1, hz + 2, BLOCK.CRYSTAL);
+    world.setBlock(hx, hy + 3, hz, BLOCK.TORCH_BLOCK);
+    world.setBlock(hx - 3, hy + 3, hz + 2, BLOCK.TORCH_BLOCK);
+    buildCaveEntranceTunnel(world, hx, hy, hz, BLOCK.COBBLESTONE, BLOCK.COBBLESTONE, BLOCK.GOLD_ORE, 1);
+}
+
 function carveDiamondMine(world) {
     const { x: cx, y: cy, z: cz } = DIAMOND_MINE_POS;
     for (let x = cx - 4; x <= cx + 4; x++) {
@@ -1207,17 +1320,40 @@ function carveDiamondMine(world) {
     world.setBlock(cx - 4, cy + 3, cz - 4, BLOCK.TORCH_BLOCK);
     world.setBlock(cx + 4, cy + 3, cz + 4, BLOCK.TORCH_BLOCK);
     world.setBlock(cx, cy, cz - 4, BLOCK.DIAMOND_BLOCK);
+    buildCaveEntranceTunnel(world, cx, cy, cz, BLOCK.COBBLESTONE, BLOCK.STONE_BRICKS, BLOCK.DIAMOND_BLOCK, 1);
+}
 
-    let sy = cy, sz = cz + 5;
-    while (sy < 17 && sz < world.sizeZ - 2) {
-        for (let dx = -1; dx <= 1; dx++) {
-            world.setBlock(cx + dx, sy, sz, BLOCK.COBBLESTONE);
-            world.setBlock(cx + dx, sy + 1, sz, BLOCK.AIR);
-            world.setBlock(cx + dx, sy + 2, sz, BLOCK.AIR);
-            world.setBlock(cx + dx, sy + 3, sz, BLOCK.AIR);
+function carveNaturalCaves(world) {
+    const naturalCaves = [
+        { pos: ECHO_CAVE_POS,    ore: BLOCK.IRON_ORE,    pool: BLOCK.WATER, dir: 1 },
+        { pos: EMERALD_GROTTO_POS, ore: BLOCK.CRYSTAL,   pool: BLOCK.WATER, dir: -1 },
+        { pos: MOSSY_HOLLOW_POS, ore: BLOCK.GOLD_ORE,    pool: BLOCK.WATER, dir: 1 },
+        { pos: RAVINE_CAVE_POS,  ore: BLOCK.DIAMOND_ORE, pool: BLOCK.LAVA,  dir: -1 }
+    ];
+    for (const c of naturalCaves) {
+        const { x: cx, y: cy, z: cz } = c.pos;
+        // Carve two connected organic cavern chambers
+        for (let dx = -7; dx <= 7; dx++) {
+            for (let dy = -1; dy <= 5; dy++) {
+                for (let dz = -7; dz <= 7; dz++) {
+                    const d1 = Math.hypot(dx * 0.9, dy * 1.35, dz * 0.9);
+                    const d2 = Math.hypot((dx - 4) * 1.0, (dy - 1) * 1.4, (dz + 3) * 1.0);
+                    if (d1 <= 5.6 || d2 <= 4.2) {
+                        world.setBlock(cx + dx, cy + dy, cz + dz, BLOCK.AIR);
+                    }
+                }
+            }
         }
-        if (sy % 3 === 0) world.setBlock(cx - 1, sy + 2, sz, BLOCK.TORCH_BLOCK);
-        sy++; sz++;
+        // Ore veins, glowing torches & underground pool
+        world.setBlock(cx - 3, cy + 1, cz - 2, c.ore);
+        world.setBlock(cx - 3, cy + 2, cz - 2, c.ore);
+        world.setBlock(cx + 3, cy + 1, cz + 1, c.ore);
+        world.setBlock(cx + 4, cy + 1, cz - 3, BLOCK.COAL_ORE);
+        world.setBlock(cx, cy - 1, cz, c.pool);
+        world.setBlock(cx + 1, cy - 1, cz, c.pool);
+        world.setBlock(cx - 2, cy + 3, cz, BLOCK.TORCH_BLOCK);
+        world.setBlock(cx + 2, cy + 3, cz + 2, BLOCK.TORCH_BLOCK);
+        buildCaveEntranceTunnel(world, cx, cy, cz, BLOCK.COBBLESTONE, BLOCK.STONE, c.ore, c.dir);
     }
 }
 
@@ -1723,6 +1859,13 @@ class EntityManager {
             this.spawnAnimal(type, x, y, z);
         });
 
+        // Beggars ("Higanna") in Caves & along Roads!
+        this.spawnBeggar(DIAMOND_MINE_POS.x + 1.5, DIAMOND_MINE_POS.y + 1.0, DIAMOND_MINE_POS.z + 1.5, 'Diamond Cave Beggar');
+        this.spawnBeggar(CRYSTAL_CAVE_POS.x + 1.5, CRYSTAL_CAVE_POS.y + 1.0, CRYSTAL_CAVE_POS.z + 2.0, 'Crystal Cave Beggar');
+        this.spawnBeggar(HIDDEN_CAVE_POS.x + 1.5, HIDDEN_CAVE_POS.y + 1.0, HIDDEN_CAVE_POS.z + 1.5, 'Hidden Cave Beggar');
+        this.spawnBeggar(50.5, 15.0, 54.5, 'Roadside Beggar');
+        this.spawnBeggar(42.5, 15.0, 74.5, 'Forest Path Beggar');
+
         // 18 Swimming Fishes in the River & Castle Moat!
         for (let i = 0; i < 18; i++) {
             const fz = 12 + i * 7;
@@ -2003,6 +2146,46 @@ class EntityManager {
         });
     }
 
+    spawnBeggar(x, y, z, name) {
+        const group = new THREE.Group();
+        const ragMat = new THREE.MeshLambertMaterial({ color: 0x78716c });
+        const patchMat = new THREE.MeshLambertMaterial({ color: 0x57534e });
+        const skinMat = new THREE.MeshLambertMaterial({ color: 0xd9a077 });
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.9, 0.32), ragMat);
+        body.position.y = 0.82;
+        group.add(body);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.46, 0.46), skinMat);
+        head.position.y = 1.52;
+        group.add(head);
+        const legGeo = new THREE.BoxGeometry(0.2, 0.4, 0.22);
+        const legL = new THREE.Mesh(legGeo, patchMat); legL.position.set(-0.13, 0.2, 0);
+        const legR = new THREE.Mesh(legGeo, patchMat); legR.position.set(0.13, 0.2, 0);
+        group.add(legL, legR);
+
+        group.position.set(x, y, z);
+        this.scene.add(group);
+
+        this.entities.push({
+            type: 'beggar',
+            name,
+            mesh: group,
+            legL, legR,
+            pos: new THREE.Vector3(x, y, z),
+            vel: new THREE.Vector3(),
+            yaw: Math.random() * Math.PI * 2,
+            moveTimer: Math.random() * 2,
+            walking: false,
+            walkPhase: 0,
+            hp: 10,
+            maxHp: 10,
+            state: 'begging', // 'begging' -> 'celebrating' -> 'walking_to_village' -> 'building' -> 'done'
+            buildQueue: [],
+            buildTimer: 0,
+            joyTimer: 0
+        });
+    }
+
     spawnHuman(x, y, z, role) {
         const group = new THREE.Group();
         const shirtColors = [0x2563eb, 0x059669, 0xd97706, 0x7c3aed, 0x0891b2];
@@ -2156,6 +2339,87 @@ class EntityManager {
 
     update(dt) {
         for (const ent of this.entities) {
+            if (ent.type === 'beggar') {
+                ent.vel.y -= 24 * dt;
+                if (ent.state === 'celebrating') {
+                    ent.joyTimer -= dt;
+                    if (ent.onGround) { ent.vel.y = 7.5; ent.onGround = false; }
+                    ent.yaw += dt * 8;
+                    if (ent.joyTimer <= 0) {
+                        ent.state = 'walking_to_village';
+                        // Pick an empty plot near Oakwood Village
+                        const idxPlot = Math.floor(Math.random() * 5);
+                        ent.targetPlotX = 14 + idxPlot * 9;
+                        ent.targetPlotZ = 24;
+                        // Teleport closer if far underground in a cave so they arrive cleanly at village!
+                        if (ent.pos.y < 13) {
+                            ent.pos.set(VILLAGE_1.x + 2, 16.0, VILLAGE_1.z + 10);
+                        }
+                    }
+                } else if (ent.state === 'walking_to_village') {
+                    const dx = ent.targetPlotX - ent.pos.x;
+                    const dz = ent.targetPlotZ - ent.pos.z;
+                    const dist = Math.hypot(dx, dz);
+                    ent.yaw = Math.atan2(dx, dz);
+                    if (dist > 1.8) {
+                        ent.pos.x += (dx / dist) * 3.8 * dt;
+                        ent.pos.z += (dz / dist) * 3.8 * dt;
+                        ent.walkPhase += dt * 9;
+                        ent.legL.rotation.x = Math.sin(ent.walkPhase) * 0.6;
+                        ent.legR.rotation.x = -Math.sin(ent.walkPhase) * 0.6;
+                    } else {
+                        ent.state = 'building';
+                        ent.legL.rotation.x = 0; ent.legR.rotation.x = 0;
+                        // Queue house blocks 1-by-1!
+                        const bx0 = Math.floor(ent.targetPlotX) - 2;
+                        const bz0 = Math.floor(ent.targetPlotZ) - 2;
+                        const by0 = 14;
+                        for (let x = bx0; x < bx0 + 5; x++) {
+                            for (let z = bz0; z < bz0 + 5; z++) ent.buildQueue.push([x, by0, z, BLOCK.COBBLESTONE]);
+                        }
+                        for (let y = by0 + 1; y <= by0 + 3; y++) {
+                            for (let x = bx0; x < bx0 + 5; x++) {
+                                for (let z = bz0; z < bz0 + 5; z++) {
+                                    if (x === bx0 || x === bx0 + 4 || z === bz0 || z === bz0 + 4) {
+                                        if (x === bx0 + 2 && z === bz0 + 4 && y <= by0 + 2) continue;
+                                        const blk = (y === by0 + 2 && (x === bx0 + 2 || z === bz0 + 2)) ? BLOCK.GLASS : BLOCK.OAK_PLANKS;
+                                        ent.buildQueue.push([x, y, z, blk]);
+                                    }
+                                }
+                            }
+                        }
+                        for (let x = bx0; x < bx0 + 5; x++) {
+                            for (let z = bz0; z < bz0 + 5; z++) ent.buildQueue.push([x, by0 + 4, z, BLOCK.OAK_LOG]);
+                        }
+                        ent.buildQueue.push([bx0 + 1, by0 + 1, bz0 + 1, BLOCK.BED]);
+                        ent.buildQueue.push([bx0 + 3, by0 + 3, bz0 + 1, BLOCK.TORCH_BLOCK]);
+                    }
+                } else if (ent.state === 'building') {
+                    ent.buildTimer += dt;
+                    if (ent.buildTimer >= 0.12 && ent.buildQueue.length > 0) {
+                        ent.buildTimer = 0;
+                        const [bx, by, bz, bid] = ent.buildQueue.shift();
+                        this.world.setBlock(bx, by, bz, bid);
+                        if (typeof meshletPipeline !== 'undefined') meshletPipeline.markBlockDirty(bx, by, bz);
+                        ent.yaw = Math.atan2(bx + 0.5 - ent.pos.x, bz + 0.5 - ent.pos.z);
+                        if (ent.onGround && Math.random() < 0.25) { ent.vel.y = 4.5; ent.onGround = false; }
+                        if (ent.buildQueue.length === 0) {
+                            ent.state = 'done';
+                            ent.name = 'Happy Homeowner';
+                        }
+                    }
+                }
+                ent.pos.y += ent.vel.y * dt;
+                const gy = Math.floor(ent.pos.y);
+                if (this.world.isSolid(Math.floor(ent.pos.x), gy, Math.floor(ent.pos.z))) {
+                    ent.pos.y = gy + 1.0;
+                    ent.vel.y = 0;
+                    ent.onGround = true;
+                } else ent.onGround = false;
+                ent.mesh.position.copy(ent.pos);
+                ent.mesh.rotation.y = ent.yaw;
+                continue;
+            }
             if (ent.type === 'fish') {
                 ent.moveTimer -= dt;
                 if (ent.moveTimer <= 0) {
@@ -2314,7 +2578,7 @@ window.onload = function () {
     }
     const heldTorchLight = new THREE.PointLight(0xffd27d, 0, 14, 1.3);
     scene.add(heldTorchLight);
-    meshletPipeline.flushDirty(3500);
+    meshletPipeline.flushDirty(4500);
 
     const entityManager = new EntityManager(world, scene);
     entityManager.spawnInitialEntities();
@@ -2646,6 +2910,7 @@ window.onload = function () {
         document.getElementById('jobs-modal').classList.add('hidden');
         document.getElementById('bag-modal').classList.add('hidden');
         document.getElementById('arena-modal').classList.add('hidden');
+        document.getElementById('big-map-modal').classList.add('hidden');
     }
 
     function openBagModal() {
@@ -3067,6 +3332,29 @@ window.onload = function () {
         return null;
     }
 
+    function giveHeldItemToTarget() {
+        const held = player.hotbar[player.selectedSlot];
+        if (!held) { showToast('Empty hand! Select a Diamond, Pickaxe, or Food to give [Q].'); return; }
+        const origin = new THREE.Vector3(player.pos.x, player.pos.y + player.eyeOffset, player.pos.z);
+        const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(player.pitch, player.yaw, 0, 'YXZ'));
+        const entHit = entityManager.findTargetEntity(origin, dir, 5.5);
+        if (!entHit) { showToast('Look at a Beggar, Villager, or Human and press Q to give!'); return; }
+
+        const meta = ITEM_META[held.id];
+        held.count--;
+        if (held.count <= 0) player.hotbar[player.selectedSlot] = null;
+        renderHotbar();
+        sfx.playQuest();
+
+        if (entHit.type === 'beggar' && entHit.state === 'begging') {
+            entHit.state = 'celebrating';
+            entHit.joyTimer = 2.2;
+            showToast(`🙌 ${entHit.name}: "Thank you for the ${meta.name}! Look at me jump & build my house in the Village!"`);
+        } else {
+            showToast(`🎁 Gave ${meta.icon} ${meta.name} to ${entHit.name}! They love it!`);
+        }
+    }
+
     function tryEatHeldFood() {
         const held = player.hotbar[player.selectedSlot];
         if (!held) return false;
@@ -3191,6 +3479,9 @@ window.onload = function () {
         if (px + 1 > pMinX && px < pMaxX && py + 1 > pMinY && py < pMaxY && pz + 1 > pMinZ && pz < pMaxZ) return;
 
         world.setBlock(px, py, pz, held.id);
+        if (held.id === BLOCK.WATER || held.id === BLOCK.LAVA) {
+            world.fluidQueue.push({ x: px, y: py, z: pz, type: held.id, steps: 5 });
+        }
         blockEdits.set(`${px},${py},${pz}`, held.id);
         if (held.id === BLOCK.CHEST) world.chests.set(`${px},${py},${pz}`, { title: 'Player Chest', slots: new Array(18).fill(null) });
         meshletPipeline.markBlockDirty(px, py, pz);
@@ -3321,6 +3612,13 @@ window.onload = function () {
 
         if (miningProgress >= 1.0) {
             world.setBlock(hit.x, hit.y, hit.z, BLOCK.AIR);
+            // Trigger nearby Water or Lava to flow into newly mined space!
+            for (const [dx, dy, dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,0,1],[0,0,-1]]) {
+                const nb = world.getBlock(hit.x + dx, hit.y + dy, hit.z + dz);
+                if (nb === BLOCK.WATER || nb === BLOCK.LAVA) {
+                    world.fluidQueue.push({ x: hit.x + dx, y: hit.y + dy, z: hit.z + dz, type: nb, steps: 5 });
+                }
+            }
             blockEdits.set(`${hit.x},${hit.y},${hit.z}`, BLOCK.AIR);
             meshletPipeline.markBlockDirty(hit.x, hit.y, hit.z);
             sfx.playBreak();
@@ -3351,9 +3649,8 @@ window.onload = function () {
             if (activeModal === 'craft') closeAllModals();
             else openCraftModal();
         }
-        if (e.code === 'KeyQ' && isPlaying) {
-            if (activeModal === 'quest') closeAllModals();
-            else openQuestModal();
+        if (e.code === 'KeyQ' && isPlaying && !activeModal) {
+            giveHeldItemToTarget();
         }
         if (e.code === 'KeyR' && isPlaying) {
             if (activeModal === 'laws') closeAllModals();
@@ -3367,10 +3664,19 @@ window.onload = function () {
             if (activeModal === 'jobs') closeAllModals();
             else openJobsModal();
         }
-        if (e.code === 'KeyF' && isPlaying && !activeModal) triggerDance();
+        if (e.ctrlKey && e.code === 'KeyF' && isPlaying) {
+            e.preventDefault();
+            toggleFlyMode();
+            return;
+        }
+        if (!e.ctrlKey && e.code === 'KeyF' && isPlaying && !activeModal) triggerDance();
         if (e.code === 'KeyG' && isPlaying && !activeModal) triggerFlip();
         if (e.code === 'KeyV' && isPlaying && !activeModal) toggleFlyMode();
         if (e.code === 'KeyT' && isPlaying && !activeModal) toggleWeather();
+        if (e.code === 'KeyM' && isPlaying) {
+            if (activeModal === 'bigmap') closeAllModals();
+            else openBigMapModal();
+        }
         if (e.code.startsWith('Digit')) {
             const num = parseInt(e.code.replace('Digit', ''), 10);
             if (num >= 1 && num <= 9) { player.selectedSlot = num - 1; renderHotbar(); }
@@ -3550,25 +3856,6 @@ window.onload = function () {
     }
 
     document.getElementById('btn-gameover-restart').onclick = resetFullGame;
-    document.getElementById('btn-tp-house').onclick = () => {
-        player.pos.set(MY_HOUSE.x + 8.5, 16.0, MY_HOUSE.z + 3.5);
-        player.yaw = Math.PI / 2;
-        player.vel.set(0, 0, 0);
-        showToast('🏠 Teleported to Your Cozy Villager House!');
-    };
-    document.getElementById('btn-tp-luxury').onclick = () => {
-        player.pos.set(LUXURY_VILLAGE.x + 0.5, 16.0, LUXURY_VILLAGE.z + 8.5);
-        player.vel.set(0, 0, 0);
-        advanceChallenge('lux_visit', 1);
-        showToast('✨ Teleported to Emerald Luxury Village!');
-    };
-    document.getElementById('btn-tp-lava').onclick = () => {
-        player.pos.set(LAVA_POOL_POS.x - 8.5, 16.0, LAVA_POOL_POS.z + 0.5);
-        player.yaw = -Math.PI / 2;
-        player.vel.set(0, 0, 0);
-        advanceChallenge('lava_visit', 1);
-        showToast('🌋 Teleported to Molten Lava Pool!');
-    };
     function triggerDance() {
         danceTimer = 3.0;
         advanceChallenge('dance_party', 1);
@@ -3584,36 +3871,6 @@ window.onload = function () {
     }
     document.getElementById('btn-dance').onclick = triggerDance;
     document.getElementById('btn-flip').onclick = triggerFlip;
-
-    document.getElementById('btn-tp-cages').onclick = () => {
-        player.pos.set(111.5, 16.0, 54.5);
-        player.yaw = -Math.PI / 2;
-        player.vel.set(0, 0, 0);
-        showToast('🔒 Behind the Palace: 10 Bosses locked in Cages!');
-    };
-    document.getElementById('btn-tp-castle').onclick = () => {
-        player.pos.set(CASTLE_CENTER.x - 12, 16.0, CASTLE_CENTER.z + 0.5);
-        player.yaw = -Math.PI / 2;
-        player.vel.set(0, 0, 0);
-        showToast('🏰 Teleported to the Grand Royal Castle & Palace!');
-    };
-    document.getElementById('btn-tp-village').onclick = () => {
-        player.pos.set(VILLAGE_1.x + 0.5, 16.0, VILLAGE_1.z + 8.5);
-        player.yaw = 0;
-        player.vel.set(0, 0, 0);
-        showToast('🏘️ Teleported to Oakwood Village!');
-    };
-    document.getElementById('btn-tp-village2').onclick = () => {
-        player.pos.set(VILLAGE_2.x + 0.5, 16.0, VILLAGE_2.z + 8.5);
-        player.yaw = 0;
-        player.vel.set(0, 0, 0);
-        showToast('🌊 Teleported to Lakeside Village!');
-    };
-    document.getElementById('btn-tp-mine').onclick = () => {
-        player.pos.set(DIAMOND_MINE_POS.x + 0.5, DIAMOND_MINE_POS.y + 1.0, DIAMOND_MINE_POS.z + 1.5);
-        player.vel.set(0, 0, 0);
-        showToast('💎 Teleported to Underground Diamond Cavern!');
-    };
 
     function collidesAt(pos) {
         const minX = Math.floor(pos.x - player.radius), maxX = Math.floor(pos.x + player.radius);
@@ -3648,7 +3905,8 @@ window.onload = function () {
         if (keys['KeyA'] || keys['ArrowLeft']) wishDir.sub(right);
         if (wishDir.lengthSq() > 0) wishDir.normalize();
 
-        const moveSpeed = player.inWater ? 3.4 : (keys['ShiftLeft'] ? 8.2 : 5.6);
+        const inLavaBody = (bodyBlock === BLOCK.LAVA);
+        const moveSpeed = inLavaBody ? 1.4 : (player.inWater ? 4.2 : (keys['ShiftLeft'] ? 8.2 : 5.6));
         player.vel.x = wishDir.x * moveSpeed;
         player.vel.z = wishDir.z * moveSpeed;
 
@@ -3658,9 +3916,17 @@ window.onload = function () {
             if (keys['Space']) player.vel.y = 7.5;
             else if (keys['ShiftLeft']) player.vel.y = -7.5;
             else player.vel.y = 0;
+        } else if (inLavaBody) {
+            // Lava is thick & hard to climb out of!
+            if (keys['Space']) player.vel.y = 2.1;
+            else player.vel.y = Math.max(-1.8, player.vel.y - 10.0 * dt);
         } else if (player.inWater) {
-            if (keys['Space']) player.vel.y = 4.2;
-            else player.vel.y = Math.max(-2.5, player.vel.y - 6.0 * dt);
+            // Water floats you up smoothly and lets you hop out onto land!
+            if (keys['Space']) {
+                player.vel.y = (eyeBlock !== BLOCK.WATER) ? 7.2 : 6.0;
+            } else {
+                player.vel.y = Math.max(-1.2, player.vel.y - 3.5 * dt);
+            }
         } else {
             if (keys['Space'] && player.onGround) {
                 player.vel.y = 8.4;
@@ -4067,7 +4333,29 @@ window.onload = function () {
         }
 
         entityManager.update(dt);
-        meshletPipeline.flushDirty(24);
+        // Process Water & Lava Flowing
+        if (world.fluidQueue.length > 0 && Math.random() < 0.25) {
+            const batch = world.fluidQueue.splice(0, 10);
+            for (const f of batch) {
+                if (f.steps <= 0) continue;
+                const below = world.getBlock(f.x, f.y - 1, f.z);
+                if (below === BLOCK.AIR && f.y - 1 > 1) {
+                    world.setBlock(f.x, f.y - 1, f.z, f.type);
+                    meshletPipeline.markBlockDirty(f.x, f.y - 1, f.z);
+                    world.fluidQueue.push({ x: f.x, y: f.y - 1, z: f.z, type: f.type, steps: f.steps });
+                } else {
+                    for (const [dx, dz] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+                        const nx = f.x + dx, nz = f.z + dz;
+                        if (world.getBlock(nx, f.y, nz) === BLOCK.AIR && world.isSolid(nx, f.y - 1, nz)) {
+                            world.setBlock(nx, f.y, nz, f.type);
+                            meshletPipeline.markBlockDirty(nx, f.y, nz);
+                            world.fluidQueue.push({ x: nx, y: f.y, z: nz, type: f.type, steps: f.steps - 1 });
+                        }
+                    }
+                }
+            }
+        }
+        meshletPipeline.flushDirty(36);
         meshletPipeline.updateFrustumVisibility(camera);
 
         const origin = new THREE.Vector3(player.pos.x, player.pos.y + player.eyeOffset, player.pos.z);
@@ -4082,6 +4370,7 @@ window.onload = function () {
             else if (entHit.isKing) targetHud.textContent = `👑 ${entHit.name} [E: Challenges | Click: Duel]`;
             else if (entHit.isQueen) targetHud.textContent = `👸 ${entHit.name} [Right-Click / E to Speak]`;
             else if (entHit.type === 'soldier') targetHud.textContent = `🛡️ ${entHit.name} [E to Speak]`;
+            else if (entHit.type === 'beggar') targetHud.textContent = `🥺 ${entHit.name} [Press Q to Give Item!]`;
             else targetHud.textContent = `Target: ${entHit.name}${isPlayerKing && entHit.type === 'villager' ? ' (Rebel!)' : ''}`;
         } else if (hit) {
             targetHighlight.visible = true;
@@ -4102,10 +4391,272 @@ window.onload = function () {
 
         updateMining(dt, entHit ? null : hit);
 
+        // Check proximity discovery for Lava Pool & Luxury Village challenges
+        if (Math.hypot(player.pos.x - LUXURY_VILLAGE.x, player.pos.z - LUXURY_VILLAGE.z) < 16) advanceChallenge('lux_visit', 1);
+        if (Math.hypot(player.pos.x - LAVA_POOL_POS.x, player.pos.z - LAVA_POOL_POS.z) < 12) advanceChallenge('lava_visit', 1);
+
+        renderCircularMinimap();
+
         coordsHud.textContent = `XYZ: ${Math.floor(player.pos.x)} / ${Math.floor(player.pos.y)} / ${Math.floor(player.pos.z)}`;
         meshletHud.textContent = `Meshlets: ${meshletPipeline.visibleMeshlets}/${meshletPipeline.meshlets.size} | Faces: ${meshletPipeline.activeFaces}`;
 
         renderer.render(scene, camera);
+    }
+
+    const minimapCanvas = document.getElementById('minimap-canvas');
+    const minimapCtx = minimapCanvas.getContext('2d');
+    const minimapNearestEl = document.getElementById('minimap-nearest');
+
+    const LANDMARKS = [
+        { icon: '🏠', name: 'My House',       x: MY_HOUSE.x + 3,         z: MY_HOUSE.z + 3 },
+        { icon: '🏘️', name: 'Oakwood Village',x: VILLAGE_1.x,            z: VILLAGE_1.z },
+        { icon: '🌊', name: 'Lakeside',       x: VILLAGE_2.x,            z: VILLAGE_2.z },
+        { icon: '🏰', name: 'Royal Palace',   x: CASTLE_CENTER.x,        z: CASTLE_CENTER.z },
+        { icon: '🔒', name: '10 Boss Cages',  x: 116,                    z: 54 },
+        { icon: '⚔️', name: 'Battle Arena',   x: ARENA_CENTER.x,         z: ARENA_CENTER.z },
+        { icon: '✨', name: 'Luxury Village', x: LUXURY_VILLAGE.x,       z: LUXURY_VILLAGE.z },
+        { icon: '🌋', name: 'Lava Pool',      x: LAVA_POOL_POS.x,        z: LAVA_POOL_POS.z },
+        { icon: '💎', name: 'Diamond Mine',   x: DIAMOND_MINE_POS.x,     z: DIAMOND_MINE_POS.z + 12 },
+        { icon: '🔮', name: 'Crystal Cave',   x: CRYSTAL_CAVE_POS.x,     z: CRYSTAL_CAVE_POS.z - 22 },
+        { icon: '🕳️', name: 'Hidden Cave',    x: HIDDEN_CAVE_POS.x,      z: HIDDEN_CAVE_POS.z + 14 },
+        { icon: '🦇', name: 'Echo Cavern',    x: ECHO_CAVE_POS.x,        z: ECHO_CAVE_POS.z + 12 },
+        { icon: '💚', name: 'Emerald Grotto', x: EMERALD_GROTTO_POS.x,   z: EMERALD_GROTTO_POS.z - 18 },
+        { icon: '🌿', name: 'Mossy Hollow',   x: MOSSY_HOLLOW_POS.x,     z: MOSSY_HOLLOW_POS.z + 12 },
+        { icon: '🪨', name: 'Ravine Cave',    x: RAVINE_CAVE_POS.x,      z: RAVINE_CAVE_POS.z - 12 }
+    ];
+
+    let minimapFrame = 0;
+    const bigMapCanvas = document.getElementById('big-map-canvas');
+    const bigMapCtx = bigMapCanvas.getContext('2d');
+    const bigMapCoordsEl = document.getElementById('big-map-coords');
+
+    function openBigMapModal() {
+        closeAllModals();
+        activeModal = 'bigmap';
+        isMining = false;
+        if (document.pointerLockElement) document.exitPointerLock();
+        document.getElementById('big-map-modal').classList.remove('hidden');
+        renderBigWorldMap();
+    }
+
+    document.getElementById('minimap-wrap').onclick = (e) => {
+        e.stopPropagation();
+        if (isPlaying) openBigMapModal();
+    };
+    document.getElementById('btn-close-big-map').onclick = () => closeAllModals();
+    document.getElementById('big-map-modal').onclick = (e) => {
+        if (e.target.id === 'big-map-modal') closeAllModals();
+    };
+
+    function renderBigWorldMap() {
+        const ctx = bigMapCtx;
+        const size = 576; // 192 * 3 px per block
+        const scale = 3;
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, size, size);
+
+        // Draw full 192x192 terrain (step 2 for crisp fast rendering)
+        const step = 2;
+        for (let z = 0; z < world.sizeZ; z += step) {
+            for (let x = 0; x < world.sizeX; x += step) {
+                const sy = getSurfaceY(world, x, z);
+                const topB = world.getBlock(x, sy, z);
+                const waterCheck = world.getBlock(x, SEA_LEVEL, z);
+
+                if (waterCheck === BLOCK.WATER && sy < SEA_LEVEL) ctx.fillStyle = '#2563eb';
+                else if (topB === BLOCK.LAVA || world.getBlock(x, 14, z) === BLOCK.LAVA) ctx.fillStyle = '#f97316';
+                else if (topB === BLOCK.STONE_BRICKS || topB === BLOCK.OBSIDIAN) ctx.fillStyle = '#64748b';
+                else if (topB === BLOCK.GOLD_BLOCK || topB === BLOCK.DIAMOND_BLOCK) ctx.fillStyle = '#facc15';
+                else if (topB === BLOCK.SAND) ctx.fillStyle = '#fde68a';
+                else if (topB === BLOCK.SNOW) ctx.fillStyle = '#f1f5f9';
+                else if (topB === BLOCK.OAK_PLANKS || topB === BLOCK.COBBLESTONE) ctx.fillStyle = '#a16207';
+                else ctx.fillStyle = '#22c55e';
+
+                ctx.fillRect(x * scale, z * scale, step * scale, step * scale);
+            }
+        }
+
+        // Subtle 32-block grid lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+        ctx.lineWidth = 1;
+        for (let g = 32; g < 192; g += 32) {
+            ctx.beginPath(); ctx.moveTo(g * scale, 0); ctx.lineTo(g * scale, size); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, g * scale); ctx.lineTo(size, g * scale); ctx.stroke();
+        }
+
+        // Draw NPCs & Beasts
+        for (const ent of entityManager.entities) {
+            const ex = ent.pos.x * scale;
+            const ez = ent.pos.z * scale;
+            ctx.fillStyle = ent.type === 'beggar' ? '#fbbf24' : (ent.type === 'arena_boss' || ent.type === 'caged_beast' ? '#ef4444' : '#ffffff');
+            ctx.beginPath();
+            ctx.arc(ex, ez, 3, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Draw every Landmark with icon + readable text label pill
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textBaseline = 'middle';
+        for (const lm of LANDMARKS) {
+            const lx = lm.x * scale;
+            const lz = lm.z * scale;
+            const isCave = lm.name.includes('Cave') || lm.name.includes('Mine') || lm.name.includes('Grotto') || lm.name.includes('Hollow') || lm.name.includes('Cavern');
+
+            // Pin marker
+            ctx.fillStyle = isCave ? '#020617' : '#f59e0b';
+            ctx.strokeStyle = isCave ? '#38bdf8' : '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(lx, lz, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Label pill
+            const label = `${lm.icon} ${lm.name}`;
+            const tw = ctx.measureText(label).width;
+            const padX = 6, boxW = tw + padX * 2, boxH = 18;
+            let bx = Math.max(4, Math.min(size - boxW - 4, lx - boxW / 2));
+            let by = lz - 24;
+            if (by < 4) by = lz + 10;
+
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+            ctx.strokeStyle = isCave ? 'rgba(56, 189, 248, 0.85)' : 'rgba(251, 191, 36, 0.85)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.roundRect ? ctx.roundRect(bx, by, boxW, boxH, 5) : ctx.rect(bx, by, boxW, boxH);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = isCave ? '#7dd3fc' : '#fef3c7';
+            ctx.textAlign = 'left';
+            ctx.fillText(label, bx + padX, by + boxH / 2 + 0.5);
+        }
+
+        // Compass N / S / E / W
+        ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.fillStyle = '#fcd34d';
+        ctx.textAlign = 'center';
+        ctx.fillText('N', size / 2, 14);
+        ctx.fillText('S', size / 2, size - 14);
+        ctx.fillText('W', 14, size / 2);
+        ctx.fillText('E', size - 14, size / 2);
+
+        // Player arrow
+        const px = player.pos.x * scale;
+        const pz = player.pos.z * scale;
+        ctx.save();
+        ctx.translate(px, pz);
+        ctx.rotate(-player.yaw);
+        ctx.fillStyle = '#22d3ee';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.lineTo(7, 8);
+        ctx.lineTo(0, 4);
+        ctx.lineTo(-7, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        bigMapCoordsEl.textContent = `Your Position: X ${Math.floor(player.pos.x)}, Y ${Math.floor(player.pos.y)}, Z ${Math.floor(player.pos.z)} • ${LANDMARKS.length} Landmarks & Caves`;
+    }
+
+    function renderCircularMinimap() {
+        minimapFrame++;
+        if (activeModal === 'bigmap' && minimapFrame % 10 === 0) renderBigWorldMap();
+        if (minimapFrame % 3 !== 0) return; // Smooth 20fps radar update
+        const ctx = minimapCtx;
+        const size = 148, half = size / 2, rMax = half - 4;
+        const scale = 1.15; // pixels per block
+
+        ctx.clearRect(0, 0, size, size);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(half, half, rMax, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, size, size);
+
+        // Sample terrain grid around player
+        const step = 3;
+        for (let dz = -60; dz <= 60; dz += step) {
+            for (let dx = -60; dx <= 60; dx += step) {
+                const wx = Math.floor(player.pos.x + dx);
+                const wz = Math.floor(player.pos.z + dz);
+                if (!world.inBounds(wx, 14, wz)) continue;
+                const sy = getSurfaceY(world, wx, wz);
+                const topB = world.getBlock(wx, sy, wz);
+                const waterCheck = world.getBlock(wx, SEA_LEVEL, wz);
+
+                if (waterCheck === BLOCK.WATER && sy < SEA_LEVEL) ctx.fillStyle = '#2563eb';
+                else if (topB === BLOCK.LAVA || world.getBlock(wx, 14, wz) === BLOCK.LAVA) ctx.fillStyle = '#f97316';
+                else if (topB === BLOCK.STONE_BRICKS || topB === BLOCK.OBSIDIAN) ctx.fillStyle = '#64748b';
+                else if (topB === BLOCK.GOLD_BLOCK || topB === BLOCK.DIAMOND_BLOCK) ctx.fillStyle = '#facc15';
+                else if (topB === BLOCK.SAND) ctx.fillStyle = '#fde68a';
+                else if (topB === BLOCK.SNOW) ctx.fillStyle = '#f1f5f9';
+                else if (topB === BLOCK.OAK_PLANKS || topB === BLOCK.COBBLESTONE) ctx.fillStyle = '#a16207';
+                else ctx.fillStyle = '#22c55e';
+
+                const px = half + dx * scale;
+                const pz = half + dz * scale;
+                ctx.fillRect(px, pz, step * scale + 0.5, step * scale + 0.5);
+            }
+        }
+
+        // Draw NPCs & Beasts as tiny colored dots
+        for (const ent of entityManager.entities) {
+            const dx = (ent.pos.x - player.pos.x) * scale;
+            const dz = (ent.pos.z - player.pos.z) * scale;
+            if (dx * dx + dz * dz > rMax * rMax) continue;
+            ctx.fillStyle = ent.type === 'beggar' ? '#fbbf24' : (ent.type === 'arena_boss' || ent.type === 'caged_beast' ? '#ef4444' : '#ffffff');
+            ctx.beginPath();
+            ctx.arc(half + dx, half + dz, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Draw Landmarks (clamped to rim if far away so you always see direction!)
+        let nearest = null, nearestDist = 1e9;
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (const lm of LANDMARKS) {
+            const dWorld = Math.hypot(lm.x - player.pos.x, lm.z - player.pos.z);
+            if (dWorld < nearestDist) { nearestDist = dWorld; nearest = lm; }
+
+            let dx = (lm.x - player.pos.x) * scale;
+            let dz = (lm.z - player.pos.z) * scale;
+            const dPx = Math.hypot(dx, dz);
+            const clampR = rMax - 10;
+            if (dPx > clampR) {
+                dx = (dx / dPx) * clampR;
+                dz = (dz / dPx) * clampR;
+            }
+            ctx.fillText(lm.icon, half + dx, half + dz);
+        }
+
+        // Draw Player Direction Arrow at Center
+        ctx.save();
+        ctx.translate(half, half);
+        ctx.rotate(-player.yaw);
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -7);
+        ctx.lineTo(5, 6);
+        ctx.lineTo(0, 3);
+        ctx.lineTo(-5, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+        if (nearest) minimapNearestEl.textContent = `${nearest.icon} ${nearest.name} (${Math.round(nearestDist)}m)`;
     }
 
     animate(performance.now());
@@ -4113,4 +4664,3 @@ window.onload = function () {
 </script>
 </body>
 </html>
-```
